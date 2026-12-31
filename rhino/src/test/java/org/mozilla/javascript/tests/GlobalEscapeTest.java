@@ -34,4 +34,17 @@ public class GlobalEscapeTest {
     public void escapeUnicode() {
         Utils.assertWithAllModes("a%u1234b", "escape('a\\u1234b')");
     }
+
+    @Test
+    public void escapeIgnoresFurtherArgumentsInES6() {
+        Utils.assertWithAllModes_ES6("a,b,%20", "['a', 'b', ' '].map(escape).join()");
+        Utils.assertWithAllModes_ES6("it%27s", "\"it's\".replace(/'/g, escape)");
+        Utils.assertWithAllModes_ES6("a/b", "escape('a/b', 8)");
+    }
+
+    @Test
+    public void escapeMaskBeforeES6() {
+        Utils.assertWithAllModes_1_8("a%2Fb", "escape('a/b', 1)");
+        Utils.assertWithAllModes_1_8("%61", "escape('a', 0)");
+    }
 }

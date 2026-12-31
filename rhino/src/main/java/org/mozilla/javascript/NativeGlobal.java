@@ -359,7 +359,8 @@ public class NativeGlobal implements Serializable {
         String str = ScriptRuntime.toString(args, 0);
 
         int mask = URL_XALPHAS | URL_XPALPHAS | URL_PATH;
-        if (args.length > 1) { // the 'mask' argument.  Non-ECMA.
+        // the 'mask' argument.  Non-ECMA.
+        if (args.length > 1 && cx.getLanguageVersion() < Context.VERSION_ES6) {
             double d = ScriptRuntime.toNumber(args[1]);
             if (Double.isNaN(d)
                     || ((mask = (int) d) != d)
